@@ -1,0 +1,74 @@
+# goreleaser configuration (ADR-030): static binaries for Linux, macOS and
+# Windows on amd64 and arm64, a checksum file, and a keyless cosign signature
+# of that checksum file. Try it locally with:
+#   goreleaser release --snapshot --clean
+version: 2
+
+project_name: qp
+
+builds:
+  - id: qp
+    main: ./cmd/qp
+    binary: qp
+    env:
+      - CGO_ENABLED=0 # statically linked: no libc on the target machine
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X main.version={{ .Version }}
+      - -X main.commit={{ .Commit }}
+      - -X main.date={{ .Date }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: qp
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "qp_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+# Keyless signing (Sigstore): the signature is bound to the release workflow's
+# GitHub OIDC identity, there is no key to guard. The signed file is the
+# checksum list, which covers every archive. The .sigstore.json bundle holds
+# the signature, the certificate and the transparency-log proof; verify with
+# the command in README.md.
+signs:
+  - id: cosign
+    cmd: cosign
+    artifacts: checksum
+    signature: "${artifact}.sigstore.json"
+    args:
+      - sign-blob
+      - --yes
+      - --bundle=${signature}
+      - ${artifact}
+    output: true
+
+changelog:
+  use: git
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^ci:"
+
+release:
+  github:
+    owner: QueryProxy
+    name: qp
+  draft: false
+  prerelease: auto
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-snapshot"

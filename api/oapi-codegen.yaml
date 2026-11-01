@@ -1,0 +1,9 @@
+# oapi-codegen configuration for the QueryProxy REST API client (ADR-030).
+# Regenerate with `go generate ./...` (run from internal/api, so paths are relative to it).
+package: api
+output: client.gen.go
+generate:
+  models: true
+  client: true
+output-options:
+  skip-prune: true

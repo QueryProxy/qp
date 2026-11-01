@@ -1,0 +1,5 @@
+/dist/
+/qp
+/qp.exe
+*.test
+coverage.out
