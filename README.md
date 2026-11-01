@@ -29,7 +29,7 @@ cosign verify-blob \
 sha256sum --ignore-missing -c checksums.txt
 ```
 
-From source (Go 1.25 or newer): `go install github.com/QueryProxy/qp/cmd/qp@latest`.
+From source (Go 1.26 or newer): `go install github.com/QueryProxy/qp/cmd/qp@latest`.
 
 ## Authenticate
 
@@ -91,7 +91,7 @@ connection's masking rules.
 - `--format csv` (default): as the server sends it.
 - `--format json`: one array of objects keyed by column name, streamed. Values
   keep their exact text; duplicate column names give duplicate keys.
-- `--output <file>`: write to a file (created with mode `0600`) instead of stdout.
+- `--output <file>`: write to a file (mode `0600`, also when the file already exists) instead of stdout.
 
 If the server cut the result at its row ceiling, `qp` says so on stderr.
 

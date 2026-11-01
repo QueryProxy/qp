@@ -110,6 +110,13 @@ func (a *App) Run(ctx context.Context, args []string) int {
 		return ExitOK
 	}
 
+	// Ctrl-C or SIGTERM in the middle of a call is an interruption, not an API error.
+	if ctx.Err() != nil && errors.Is(err, context.Canceled) {
+		a.logf("qp: interrupted")
+
+		return ExitInterrupted
+	}
+
 	a.printError(err)
 
 	var ue usageError

@@ -38,6 +38,11 @@ func (a *App) openOutput(path string) (w io.Writer, closeFn func() error, err er
 		return nil, nil, fmt.Errorf("cannot write %s: %w", path, err)
 	}
 
+	// O_CREATE only sets the mode of a file it creates; tighten one that exists.
+	if st, err := f.Stat(); err == nil && st.Mode().IsRegular() {
+		_ = f.Chmod(0o600)
+	}
+
 	return f, f.Close, nil
 }
 

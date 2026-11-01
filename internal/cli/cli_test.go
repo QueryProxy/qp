@@ -38,6 +38,7 @@ type fakeServer struct {
 	ndjson       string
 	truncated    bool
 	getFailures  int // leading GETs answered with 503
+	hangOnSubmit bool
 }
 
 func newFakeServer(t *testing.T) *fakeServer {
@@ -81,6 +82,12 @@ func (f *fakeServer) handle(w http.ResponseWriter, r *http.Request) {
 		var body map[string]any
 		_ = json.NewDecoder(r.Body).Decode(&body)
 		f.submits = append(f.submits, body)
+
+		if f.hangOnSubmit {
+			<-r.Context().Done()
+
+			return
+		}
 
 		w.WriteHeader(f.submitStatus)
 
@@ -704,5 +711,65 @@ func TestVersionAndHelp(t *testing.T) {
 
 	if o = runApp(context.Background(), nil, "", "submit", "-h"); !strings.Contains(o.stderr, "--conn") {
 		t.Errorf("submit -h does not list its flags: %s", o.stderr)
+	}
+}
+
+func TestInterruptWhileFilingExitsWith130AndWarns(t *testing.T) {
+	f := newFakeServer(t)
+	f.hangOnSubmit = true
+
+	ctx, cancel := context.WithCancel(context.Background())
+	time.AfterFunc(80*time.Millisecond, cancel)
+
+	o := f.runCtx(t, ctx, "", "submit", "--conn", "3", "--file", writeSQL(t, "select 1"), "--reason", "r")
+
+	if o.code != ExitInterrupted || !strings.Contains(o.stderr, "may have received it") {
+		t.Fatalf("exit %d stderr %s", o.code, o.stderr)
+	}
+}
+
+func TestDoubleDashEndsFlagParsing(t *testing.T) {
+	f := newFakeServer(t)
+
+	// "--json" after "--" is a (bad) positional argument, not the flag.
+	if o := f.run(t, "", "status", "--", "7", "--json"); o.code != ExitError || !strings.Contains(o.stderr, "exactly one request id") {
+		t.Fatalf("exit %d stderr %s", o.code, o.stderr)
+	}
+
+	// Flags before "--" still work, and the id after it is read.
+	if o := f.run(t, "", "status", "--json", "--", "7"); o.code != ExitOK || !strings.Contains(o.stdout, `"status"`) {
+		t.Fatalf("exit %d stdout %s stderr %s", o.code, o.stdout, o.stderr)
+	}
+
+	// "--" as the value of a flag is that value, not a terminator.
+	o := f.run(t, "", "submit", "--conn", "3", "--file", writeSQL(t, "select 1"), "--reason", "--")
+	if o.code != ExitOK || f.submits[len(f.submits)-1]["reason"] != "--" {
+		t.Fatalf("exit %d stderr %s submits %v", o.code, o.stderr, f.submits)
+	}
+}
+
+func TestOutputFileIsTightenedWhenItExists(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("POSIX modes")
+	}
+
+	f := newFakeServer(t)
+	f.statuses = []string{"completed"}
+	f.completed()
+	path := filepath.Join(t.TempDir(), "out.csv")
+
+	if err := os.WriteFile(path, []byte("old contents that are longer than the new ones........................."), 0o644); err != nil { //nolint:gosec
+		t.Fatal(err)
+	}
+
+	if o := f.run(t, "", "results", "7", "--output", path); o.code != ExitOK {
+		t.Fatalf("exit %d stderr %s", o.code, o.stderr)
+	}
+
+	st, _ := os.Stat(path)
+	got, _ := os.ReadFile(path)
+
+	if st.Mode().Perm() != 0o600 || string(got) != f.csv {
+		t.Fatalf("mode %v contents %q", st.Mode().Perm(), got)
 	}
 }

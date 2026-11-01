@@ -85,6 +85,10 @@ func (a *App) submit(ctx context.Context, args []string) error {
 
 	req, err := c.Submit(ctx, body)
 	if err != nil {
+		if ctx.Err() != nil {
+			a.logf("qp: interrupted while filing the request; the server may have received it - check your requests in the web UI")
+		}
+
 		return err
 	}
 

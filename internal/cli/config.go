@@ -47,6 +47,8 @@ func parse(fs *flag.FlagSet, args []string) ([]string, error) {
 	var positional []string
 
 	for {
+		before := args
+
 		if err := fs.Parse(args); err != nil {
 			if errors.Is(err, flag.ErrHelp) {
 				return nil, err
@@ -56,6 +58,12 @@ func parse(fs *flag.FlagSet, args []string) ([]string, error) {
 		}
 
 		args = fs.Args()
+
+		// "--" ends flag parsing: whatever follows is positional, even "--json".
+		if consumed := before[:len(before)-len(args)]; endedByDoubleDash(fs, consumed) {
+			return append(positional, args...), nil
+		}
+
 		if len(args) == 0 {
 			return positional, nil
 		}
@@ -145,4 +153,26 @@ func firstNonEmpty(values ...string) string {
 	}
 
 	return ""
+}
+
+// endedByDoubleDash reports whether the arguments the flag package consumed end
+// in a "--" terminator, as opposed to a "--" that is the value of a flag.
+func endedByDoubleDash(fs *flag.FlagSet, consumed []string) bool {
+	n := len(consumed)
+	if n == 0 || consumed[n-1] != "--" {
+		return false
+	}
+
+	if n >= 2 {
+		prev := consumed[n-2]
+		if strings.HasPrefix(prev, "-") && !strings.Contains(prev, "=") {
+			if f := fs.Lookup(strings.TrimLeft(prev, "-")); f != nil {
+				if bf, ok := f.Value.(interface{ IsBoolFlag() bool }); !ok || !bf.IsBoolFlag() {
+					return false // "--reason --": the "--" is the flag's value
+				}
+			}
+		}
+	}
+
+	return true
 }
