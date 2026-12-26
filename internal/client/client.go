@@ -20,6 +20,10 @@ import (
 // maxBodyBytes bounds how much of a JSON answer is read into memory.
 const maxBodyBytes = 8 << 20
 
+// maxRunBytes is the bound for a migration run: its answer carries the scripts
+// it covers, up to 1 MiB each, as written and redacted.
+const maxRunBytes = 128 << 20
+
 // callTimeout bounds one JSON call; result downloads are bounded by the
 // caller's context instead because their size is not known.
 const callTimeout = 30 * time.Second
@@ -123,6 +127,11 @@ func apiError(resp *http.Response) *APIError {
 
 // do runs a JSON call and decodes the success body into out.
 func (c *Client) do(ctx context.Context, call func(context.Context) (*http.Response, error), wantStatus int, out any) error {
+	return c.doLimit(ctx, call, wantStatus, maxBodyBytes, out)
+}
+
+// doLimit is do with its own bound on the size of the success body.
+func (c *Client) doLimit(ctx context.Context, call func(context.Context) (*http.Response, error), wantStatus int, limit int64, out any) error {
 	ctx, cancel := context.WithTimeout(ctx, callTimeout)
 	defer cancel()
 
@@ -136,7 +145,7 @@ func (c *Client) do(ctx context.Context, call func(context.Context) (*http.Respo
 		return apiError(resp)
 	}
 
-	if err := json.NewDecoder(io.LimitReader(resp.Body, maxBodyBytes)).Decode(out); err != nil {
+	if err := json.NewDecoder(io.LimitReader(resp.Body, limit)).Decode(out); err != nil {
 		return fmt.Errorf("the server's answer is not valid JSON: %w", err)
 	}
 
@@ -177,6 +186,75 @@ func (c *Client) Get(ctx context.Context, id int) (*api.QueryRequest, error) {
 	err := c.do(ctx, func(ctx context.Context) (*http.Response, error) {
 		return c.api.GetRequest(ctx, id)
 	}, http.StatusOK, &out)
+	if err != nil {
+		return nil, err
+	}
+
+	return &out.Data, nil
+}
+
+// ListMigrationProjects returns the migration projects the token's owner can see.
+func (c *Client) ListMigrationProjects(ctx context.Context) ([]api.MigrationProject, error) {
+	var out struct {
+		Data []api.MigrationProject `json:"data"`
+	}
+
+	err := c.do(ctx, func(ctx context.Context) (*http.Response, error) {
+		return c.api.ListMigrationProjects(ctx)
+	}, http.StatusOK, &out)
+
+	return out.Data, err
+}
+
+// GetMigrationProject reads a project with its targets and migrations.
+func (c *Client) GetMigrationProject(ctx context.Context, projectID int) (*api.MigrationProjectDetail, error) {
+	var out api.MigrationProjectEnvelope
+
+	err := c.do(ctx, func(ctx context.Context) (*http.Response, error) {
+		return c.api.GetMigrationProject(ctx, projectID)
+	}, http.StatusOK, &out)
+	if err != nil {
+		return nil, err
+	}
+
+	return &out.Data, nil
+}
+
+// GetMigrationTarget reads the state and ledger of one target of a project.
+func (c *Client) GetMigrationTarget(ctx context.Context, projectID, connectionID int) (*api.MigrationTargetStatus, error) {
+	var out api.MigrationTargetEnvelope
+
+	err := c.do(ctx, func(ctx context.Context) (*http.Response, error) {
+		return c.api.GetMigrationTarget(ctx, projectID, connectionID)
+	}, http.StatusOK, &out)
+	if err != nil {
+		return nil, err
+	}
+
+	return &out.Data, nil
+}
+
+// CreateMigrationRun requests a run on a target; it waits for approval.
+func (c *Client) CreateMigrationRun(ctx context.Context, projectID, connectionID int, body api.CreateMigrationRun) (*api.MigrationRun, error) {
+	var out api.MigrationRunEnvelope
+
+	err := c.doLimit(ctx, func(ctx context.Context) (*http.Response, error) {
+		return c.api.CreateMigrationRun(ctx, projectID, connectionID, body)
+	}, http.StatusCreated, maxRunBytes, &out)
+	if err != nil {
+		return nil, err
+	}
+
+	return &out.Data, nil
+}
+
+// GetMigrationRun reads a run.
+func (c *Client) GetMigrationRun(ctx context.Context, id int) (*api.MigrationRun, error) {
+	var out api.MigrationRunEnvelope
+
+	err := c.doLimit(ctx, func(ctx context.Context) (*http.Response, error) {
+		return c.api.GetMigrationRun(ctx, id)
+	}, http.StatusOK, maxRunBytes, &out)
 	if err != nil {
 		return nil, err
 	}

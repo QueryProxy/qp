@@ -114,7 +114,7 @@ func (a *App) submit(ctx context.Context, args []string) error {
 // finish reports a terminal request and, for a completed one, prints the result.
 func (a *App) finish(ctx context.Context, c *client.Client, r *api.QueryRequest, format, output string) error {
 	switch r.Status {
-	case api.Completed:
+	case api.QueryRequestStatusCompleted:
 		if r.Result.Available {
 			var columns []string
 			if r.Result.Columns != nil {
@@ -131,14 +131,14 @@ func (a *App) finish(ctx context.Context, c *client.Client, r *api.QueryRequest,
 		}
 
 		return nil
-	case api.Rejected:
+	case api.QueryRequestStatusRejected:
 		reason := "no reason given"
 		if r.RejectionReason != nil && *r.RejectionReason != "" {
 			reason = *r.RejectionReason
 		}
 
 		return fail(ExitRejected, "request #%d was rejected: %s", r.Id, reason)
-	case api.Failed:
+	case api.QueryRequestStatusFailed:
 		msg := "no error message"
 		if r.ErrorMessage != nil && *r.ErrorMessage != "" {
 			msg = *r.ErrorMessage
