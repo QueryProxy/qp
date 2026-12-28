@@ -837,7 +837,8 @@ type QueryRequest struct {
 	CreatedAt    time.Time `json:"created_at"`
 	DurationMs   *int      `json:"duration_ms"`
 
-	// ErrorMessage Why the run failed, with masking applied.
+	// ErrorMessage Why the run failed, with masking applied. On a `cancelled` write whose stop
+	// signal did not reach the database: that the write may have been applied.
 	ErrorMessage    *string    `json:"error_message"`
 	ExecutedAt      *time.Time `json:"executed_at"`
 	Id              int        `json:"id"`
@@ -1278,7 +1279,10 @@ type ClientInterface interface {
 	// apply covers the pending migrations from the first one up to
 	// `through_sequence`; a rollback takes back the migration applied last. A
 	// target holds one open run at a time, and a locked target takes none.
-	// The scripts in the answer are `null` without `migrations:read`.
+	// The fields are read from the body only. A body field this operation does
+	// not take, or one of its fields sent in the query string, is refused with
+	// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+	// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -1293,7 +1297,10 @@ type ClientInterface interface {
 	// apply covers the pending migrations from the first one up to
 	// `through_sequence`; a rollback takes back the migration applied last. A
 	// target holds one open run at a time, and a locked target takes none.
-	// The scripts in the answer are `null` without `migrations:read`.
+	// The fields are read from the body only. A body field this operation does
+	// not take, or one of its fields sent in the query string, is refused with
+	// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+	// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -1507,7 +1514,10 @@ func (c *Client) GetMigrationTarget(ctx context.Context, projectId ProjectId, co
 // apply covers the pending migrations from the first one up to
 // `through_sequence`; a rollback takes back the migration applied last. A
 // target holds one open run at a time, and a locked target takes none.
-// The scripts in the answer are `null` without `migrations:read`.
+// The fields are read from the body only. A body field this operation does
+// not take, or one of its fields sent in the query string, is refused with
+// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -1532,7 +1542,10 @@ func (c *Client) CreateMigrationRunWithBody(ctx context.Context, projectId Proje
 // apply covers the pending migrations from the first one up to
 // `through_sequence`; a rollback takes back the migration applied last. A
 // target holds one open run at a time, and a locked target takes none.
-// The scripts in the answer are `null` without `migrations:read`.
+// The fields are read from the body only. A body field this operation does
+// not take, or one of its fields sent in the query string, is refused with
+// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -2408,7 +2421,10 @@ type ClientWithResponsesInterface interface {
 	// apply covers the pending migrations from the first one up to
 	// `through_sequence`; a rollback takes back the migration applied last. A
 	// target holds one open run at a time, and a locked target takes none.
-	// The scripts in the answer are `null` without `migrations:read`.
+	// The fields are read from the body only. A body field this operation does
+	// not take, or one of its fields sent in the query string, is refused with
+	// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+	// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -2423,7 +2439,10 @@ type ClientWithResponsesInterface interface {
 	// apply covers the pending migrations from the first one up to
 	// `through_sequence`; a rollback takes back the migration applied last. A
 	// target holds one open run at a time, and a locked target takes none.
-	// The scripts in the answer are `null` without `migrations:read`.
+	// The fields are read from the body only. A body field this operation does
+	// not take, or one of its fields sent in the query string, is refused with
+	// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+	// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -3892,7 +3911,10 @@ func (c *ClientWithResponses) GetMigrationTargetWithResponse(ctx context.Context
 // apply covers the pending migrations from the first one up to
 // `through_sequence`; a rollback takes back the migration applied last. A
 // target holds one open run at a time, and a locked target takes none.
-// The scripts in the answer are `null` without `migrations:read`.
+// The fields are read from the body only. A body field this operation does
+// not take, or one of its fields sent in the query string, is refused with
+// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -3913,7 +3935,10 @@ func (c *ClientWithResponses) CreateMigrationRunWithBodyWithResponse(ctx context
 // apply covers the pending migrations from the first one up to
 // `through_sequence`; a rollback takes back the migration applied last. A
 // target holds one open run at a time, and a locked target takes none.
-// The scripts in the answer are `null` without `migrations:read`.
+// The fields are read from the body only. A body field this operation does
+// not take, or one of its fields sent in the query string, is refused with
+// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
