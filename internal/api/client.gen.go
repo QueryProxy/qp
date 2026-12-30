@@ -19,25 +19,478 @@ import (
 
 // Defines values for ConnectionDriver.
 const (
-	Mariadb ConnectionDriver = "mariadb"
-	Mysql   ConnectionDriver = "mysql"
-	Pgsql   ConnectionDriver = "pgsql"
-	Sqlite  ConnectionDriver = "sqlite"
-	Sqlsrv  ConnectionDriver = "sqlsrv"
+	ConnectionDriverMariadb ConnectionDriver = "mariadb"
+	ConnectionDriverMysql   ConnectionDriver = "mysql"
+	ConnectionDriverPgsql   ConnectionDriver = "pgsql"
+	ConnectionDriverSqlite  ConnectionDriver = "sqlite"
+	ConnectionDriverSqlsrv  ConnectionDriver = "sqlsrv"
 )
 
 // Valid indicates whether the value is a known member of the ConnectionDriver enum.
 func (e ConnectionDriver) Valid() bool {
 	switch e {
-	case Mariadb:
+	case ConnectionDriverMariadb:
 		return true
-	case Mysql:
+	case ConnectionDriverMysql:
 		return true
-	case Pgsql:
+	case ConnectionDriverPgsql:
 		return true
-	case Sqlite:
+	case ConnectionDriverSqlite:
 		return true
-	case Sqlsrv:
+	case ConnectionDriverSqlsrv:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateMigrationRunKind.
+const (
+	CreateMigrationRunKindApply    CreateMigrationRunKind = "apply"
+	CreateMigrationRunKindRollback CreateMigrationRunKind = "rollback"
+)
+
+// Valid indicates whether the value is a known member of the CreateMigrationRunKind enum.
+func (e CreateMigrationRunKind) Valid() bool {
+	switch e {
+	case CreateMigrationRunKindApply:
+		return true
+	case CreateMigrationRunKindRollback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationRunKind.
+const (
+	MigrationRunKindApply    MigrationRunKind = "apply"
+	MigrationRunKindBaseline MigrationRunKind = "baseline"
+	MigrationRunKindRollback MigrationRunKind = "rollback"
+)
+
+// Valid indicates whether the value is a known member of the MigrationRunKind enum.
+func (e MigrationRunKind) Valid() bool {
+	switch e {
+	case MigrationRunKindApply:
+		return true
+	case MigrationRunKindBaseline:
+		return true
+	case MigrationRunKindRollback:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationRunStatus.
+const (
+	MigrationRunStatusApproved  MigrationRunStatus = "approved"
+	MigrationRunStatusCancelled MigrationRunStatus = "cancelled"
+	MigrationRunStatusFailed    MigrationRunStatus = "failed"
+	MigrationRunStatusPending   MigrationRunStatus = "pending"
+	MigrationRunStatusQueued    MigrationRunStatus = "queued"
+	MigrationRunStatusRejected  MigrationRunStatus = "rejected"
+	MigrationRunStatusRunning   MigrationRunStatus = "running"
+	MigrationRunStatusStopped   MigrationRunStatus = "stopped"
+	MigrationRunStatusSucceeded MigrationRunStatus = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the MigrationRunStatus enum.
+func (e MigrationRunStatus) Valid() bool {
+	switch e {
+	case MigrationRunStatusApproved:
+		return true
+	case MigrationRunStatusCancelled:
+		return true
+	case MigrationRunStatusFailed:
+		return true
+	case MigrationRunStatusPending:
+		return true
+	case MigrationRunStatusQueued:
+		return true
+	case MigrationRunStatusRejected:
+		return true
+	case MigrationRunStatusRunning:
+		return true
+	case MigrationRunStatusStopped:
+		return true
+	case MigrationRunStatusSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationRunStepsStatus.
+const (
+	MigrationRunStepsStatusApplied         MigrationRunStepsStatus = "applied"
+	MigrationRunStepsStatusCommitting      MigrationRunStepsStatus = "committing"
+	MigrationRunStepsStatusNotApplied      MigrationRunStepsStatus = "not_applied"
+	MigrationRunStepsStatusPartial         MigrationRunStepsStatus = "partial"
+	MigrationRunStepsStatusPending         MigrationRunStepsStatus = "pending"
+	MigrationRunStepsStatusResolvedApplied MigrationRunStepsStatus = "resolved_applied"
+	MigrationRunStepsStatusRunning         MigrationRunStepsStatus = "running"
+	MigrationRunStepsStatusUnknown         MigrationRunStepsStatus = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the MigrationRunStepsStatus enum.
+func (e MigrationRunStepsStatus) Valid() bool {
+	switch e {
+	case MigrationRunStepsStatusApplied:
+		return true
+	case MigrationRunStepsStatusCommitting:
+		return true
+	case MigrationRunStepsStatusNotApplied:
+		return true
+	case MigrationRunStepsStatusPartial:
+		return true
+	case MigrationRunStepsStatusPending:
+		return true
+	case MigrationRunStepsStatusResolvedApplied:
+		return true
+	case MigrationRunStepsStatusRunning:
+		return true
+	case MigrationRunStepsStatusUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationRunStopMode.
+const (
+	MigrationRunStopModeAfterStatement MigrationRunStopMode = "after_statement"
+	MigrationRunStopModeKill           MigrationRunStopMode = "kill"
+	MigrationRunStopModeLessThannil    MigrationRunStopMode = "<nil>"
+)
+
+// Valid indicates whether the value is a known member of the MigrationRunStopMode enum.
+func (e MigrationRunStopMode) Valid() bool {
+	switch e {
+	case MigrationRunStopModeAfterStatement:
+		return true
+	case MigrationRunStopModeKill:
+		return true
+	case MigrationRunStopModeLessThannil:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationTargetDriver.
+const (
+	MigrationTargetDriverMariadb MigrationTargetDriver = "mariadb"
+	MigrationTargetDriverMysql   MigrationTargetDriver = "mysql"
+	MigrationTargetDriverPgsql   MigrationTargetDriver = "pgsql"
+	MigrationTargetDriverSqlite  MigrationTargetDriver = "sqlite"
+	MigrationTargetDriverSqlsrv  MigrationTargetDriver = "sqlsrv"
+)
+
+// Valid indicates whether the value is a known member of the MigrationTargetDriver enum.
+func (e MigrationTargetDriver) Valid() bool {
+	switch e {
+	case MigrationTargetDriverMariadb:
+		return true
+	case MigrationTargetDriverMysql:
+		return true
+	case MigrationTargetDriverPgsql:
+		return true
+	case MigrationTargetDriverSqlite:
+		return true
+	case MigrationTargetDriverSqlsrv:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationTargetLockedReason.
+const (
+	MigrationTargetLockedReasonCancelled   MigrationTargetLockedReason = "cancelled"
+	MigrationTargetLockedReasonFailed      MigrationTargetLockedReason = "failed"
+	MigrationTargetLockedReasonInterrupted MigrationTargetLockedReason = "interrupted"
+	MigrationTargetLockedReasonLessThannil MigrationTargetLockedReason = "<nil>"
+	MigrationTargetLockedReasonUnknown     MigrationTargetLockedReason = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the MigrationTargetLockedReason enum.
+func (e MigrationTargetLockedReason) Valid() bool {
+	switch e {
+	case MigrationTargetLockedReasonCancelled:
+		return true
+	case MigrationTargetLockedReasonFailed:
+		return true
+	case MigrationTargetLockedReasonInterrupted:
+		return true
+	case MigrationTargetLockedReasonLessThannil:
+		return true
+	case MigrationTargetLockedReasonUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationTargetState.
+const (
+	MigrationTargetStateLocked  MigrationTargetState = "locked"
+	MigrationTargetStateReady   MigrationTargetState = "ready"
+	MigrationTargetStateRunning MigrationTargetState = "running"
+)
+
+// Valid indicates whether the value is a known member of the MigrationTargetState enum.
+func (e MigrationTargetState) Valid() bool {
+	switch e {
+	case MigrationTargetStateLocked:
+		return true
+	case MigrationTargetStateReady:
+		return true
+	case MigrationTargetStateRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationTargetStatusAppliedStatus.
+const (
+	MigrationTargetStatusAppliedStatusApplied         MigrationTargetStatusAppliedStatus = "applied"
+	MigrationTargetStatusAppliedStatusResolvedApplied MigrationTargetStatusAppliedStatus = "resolved_applied"
+)
+
+// Valid indicates whether the value is a known member of the MigrationTargetStatusAppliedStatus enum.
+func (e MigrationTargetStatusAppliedStatus) Valid() bool {
+	switch e {
+	case MigrationTargetStatusAppliedStatusApplied:
+		return true
+	case MigrationTargetStatusAppliedStatusResolvedApplied:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationTargetStatusDriver.
+const (
+	MigrationTargetStatusDriverMariadb MigrationTargetStatusDriver = "mariadb"
+	MigrationTargetStatusDriverMysql   MigrationTargetStatusDriver = "mysql"
+	MigrationTargetStatusDriverPgsql   MigrationTargetStatusDriver = "pgsql"
+	MigrationTargetStatusDriverSqlite  MigrationTargetStatusDriver = "sqlite"
+	MigrationTargetStatusDriverSqlsrv  MigrationTargetStatusDriver = "sqlsrv"
+)
+
+// Valid indicates whether the value is a known member of the MigrationTargetStatusDriver enum.
+func (e MigrationTargetStatusDriver) Valid() bool {
+	switch e {
+	case MigrationTargetStatusDriverMariadb:
+		return true
+	case MigrationTargetStatusDriverMysql:
+		return true
+	case MigrationTargetStatusDriverPgsql:
+		return true
+	case MigrationTargetStatusDriverSqlite:
+		return true
+	case MigrationTargetStatusDriverSqlsrv:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationTargetStatusLockedReason.
+const (
+	MigrationTargetStatusLockedReasonCancelled   MigrationTargetStatusLockedReason = "cancelled"
+	MigrationTargetStatusLockedReasonFailed      MigrationTargetStatusLockedReason = "failed"
+	MigrationTargetStatusLockedReasonInterrupted MigrationTargetStatusLockedReason = "interrupted"
+	MigrationTargetStatusLockedReasonLessThannil MigrationTargetStatusLockedReason = "<nil>"
+	MigrationTargetStatusLockedReasonUnknown     MigrationTargetStatusLockedReason = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the MigrationTargetStatusLockedReason enum.
+func (e MigrationTargetStatusLockedReason) Valid() bool {
+	switch e {
+	case MigrationTargetStatusLockedReasonCancelled:
+		return true
+	case MigrationTargetStatusLockedReasonFailed:
+		return true
+	case MigrationTargetStatusLockedReasonInterrupted:
+		return true
+	case MigrationTargetStatusLockedReasonLessThannil:
+		return true
+	case MigrationTargetStatusLockedReasonUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationTargetStatusLockedStepStatus.
+const (
+	MigrationTargetStatusLockedStepStatusApplied         MigrationTargetStatusLockedStepStatus = "applied"
+	MigrationTargetStatusLockedStepStatusCommitting      MigrationTargetStatusLockedStepStatus = "committing"
+	MigrationTargetStatusLockedStepStatusNotApplied      MigrationTargetStatusLockedStepStatus = "not_applied"
+	MigrationTargetStatusLockedStepStatusPartial         MigrationTargetStatusLockedStepStatus = "partial"
+	MigrationTargetStatusLockedStepStatusPending         MigrationTargetStatusLockedStepStatus = "pending"
+	MigrationTargetStatusLockedStepStatusResolvedApplied MigrationTargetStatusLockedStepStatus = "resolved_applied"
+	MigrationTargetStatusLockedStepStatusRunning         MigrationTargetStatusLockedStepStatus = "running"
+	MigrationTargetStatusLockedStepStatusUnknown         MigrationTargetStatusLockedStepStatus = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the MigrationTargetStatusLockedStepStatus enum.
+func (e MigrationTargetStatusLockedStepStatus) Valid() bool {
+	switch e {
+	case MigrationTargetStatusLockedStepStatusApplied:
+		return true
+	case MigrationTargetStatusLockedStepStatusCommitting:
+		return true
+	case MigrationTargetStatusLockedStepStatusNotApplied:
+		return true
+	case MigrationTargetStatusLockedStepStatusPartial:
+		return true
+	case MigrationTargetStatusLockedStepStatusPending:
+		return true
+	case MigrationTargetStatusLockedStepStatusResolvedApplied:
+		return true
+	case MigrationTargetStatusLockedStepStatusRunning:
+		return true
+	case MigrationTargetStatusLockedStepStatusUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationTargetStatusPendingTxMode.
+const (
+	MigrationTargetStatusPendingTxModeLessThannil      MigrationTargetStatusPendingTxMode = "<nil>"
+	MigrationTargetStatusPendingTxModeNonTransactional MigrationTargetStatusPendingTxMode = "non_transactional"
+	MigrationTargetStatusPendingTxModePerStatement     MigrationTargetStatusPendingTxMode = "per_statement"
+	MigrationTargetStatusPendingTxModeTransactional    MigrationTargetStatusPendingTxMode = "transactional"
+)
+
+// Valid indicates whether the value is a known member of the MigrationTargetStatusPendingTxMode enum.
+func (e MigrationTargetStatusPendingTxMode) Valid() bool {
+	switch e {
+	case MigrationTargetStatusPendingTxModeLessThannil:
+		return true
+	case MigrationTargetStatusPendingTxModeNonTransactional:
+		return true
+	case MigrationTargetStatusPendingTxModePerStatement:
+		return true
+	case MigrationTargetStatusPendingTxModeTransactional:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MigrationTargetStatusState.
+const (
+	MigrationTargetStatusStateLocked  MigrationTargetStatusState = "locked"
+	MigrationTargetStatusStateReady   MigrationTargetStatusState = "ready"
+	MigrationTargetStatusStateRunning MigrationTargetStatusState = "running"
+)
+
+// Valid indicates whether the value is a known member of the MigrationTargetStatusState enum.
+func (e MigrationTargetStatusState) Valid() bool {
+	switch e {
+	case MigrationTargetStatusStateLocked:
+		return true
+	case MigrationTargetStatusStateReady:
+		return true
+	case MigrationTargetStatusStateRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProjectMigrationStatus.
+const (
+	ProjectMigrationStatusDraft     ProjectMigrationStatus = "draft"
+	ProjectMigrationStatusPublished ProjectMigrationStatus = "published"
+	ProjectMigrationStatusWithdrawn ProjectMigrationStatus = "withdrawn"
+)
+
+// Valid indicates whether the value is a known member of the ProjectMigrationStatus enum.
+func (e ProjectMigrationStatus) Valid() bool {
+	switch e {
+	case ProjectMigrationStatusDraft:
+		return true
+	case ProjectMigrationStatusPublished:
+		return true
+	case ProjectMigrationStatusWithdrawn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProjectMigrationTxMode.
+const (
+	ProjectMigrationTxModeLessThannil      ProjectMigrationTxMode = "<nil>"
+	ProjectMigrationTxModeNonTransactional ProjectMigrationTxMode = "non_transactional"
+	ProjectMigrationTxModePerStatement     ProjectMigrationTxMode = "per_statement"
+	ProjectMigrationTxModeTransactional    ProjectMigrationTxMode = "transactional"
+)
+
+// Valid indicates whether the value is a known member of the ProjectMigrationTxMode enum.
+func (e ProjectMigrationTxMode) Valid() bool {
+	switch e {
+	case ProjectMigrationTxModeLessThannil:
+		return true
+	case ProjectMigrationTxModeNonTransactional:
+		return true
+	case ProjectMigrationTxModePerStatement:
+		return true
+	case ProjectMigrationTxModeTransactional:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProjectMigrationScriptsStatus.
+const (
+	ProjectMigrationScriptsStatusDraft     ProjectMigrationScriptsStatus = "draft"
+	ProjectMigrationScriptsStatusPublished ProjectMigrationScriptsStatus = "published"
+	ProjectMigrationScriptsStatusWithdrawn ProjectMigrationScriptsStatus = "withdrawn"
+)
+
+// Valid indicates whether the value is a known member of the ProjectMigrationScriptsStatus enum.
+func (e ProjectMigrationScriptsStatus) Valid() bool {
+	switch e {
+	case ProjectMigrationScriptsStatusDraft:
+		return true
+	case ProjectMigrationScriptsStatusPublished:
+		return true
+	case ProjectMigrationScriptsStatusWithdrawn:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ProjectMigrationScriptsTxMode.
+const (
+	ProjectMigrationScriptsTxModeLessThannil      ProjectMigrationScriptsTxMode = "<nil>"
+	ProjectMigrationScriptsTxModeNonTransactional ProjectMigrationScriptsTxMode = "non_transactional"
+	ProjectMigrationScriptsTxModePerStatement     ProjectMigrationScriptsTxMode = "per_statement"
+	ProjectMigrationScriptsTxModeTransactional    ProjectMigrationScriptsTxMode = "transactional"
+)
+
+// Valid indicates whether the value is a known member of the ProjectMigrationScriptsTxMode enum.
+func (e ProjectMigrationScriptsTxMode) Valid() bool {
+	switch e {
+	case ProjectMigrationScriptsTxModeLessThannil:
+		return true
+	case ProjectMigrationScriptsTxModeNonTransactional:
+		return true
+	case ProjectMigrationScriptsTxModePerStatement:
+		return true
+	case ProjectMigrationScriptsTxModeTransactional:
 		return true
 	default:
 		return false
@@ -46,34 +499,34 @@ func (e ConnectionDriver) Valid() bool {
 
 // Defines values for QueryRequestStatus.
 const (
-	Approved  QueryRequestStatus = "approved"
-	Cancelled QueryRequestStatus = "cancelled"
-	Completed QueryRequestStatus = "completed"
-	Failed    QueryRequestStatus = "failed"
-	Pending   QueryRequestStatus = "pending"
-	Queued    QueryRequestStatus = "queued"
-	Rejected  QueryRequestStatus = "rejected"
-	Running   QueryRequestStatus = "running"
+	QueryRequestStatusApproved  QueryRequestStatus = "approved"
+	QueryRequestStatusCancelled QueryRequestStatus = "cancelled"
+	QueryRequestStatusCompleted QueryRequestStatus = "completed"
+	QueryRequestStatusFailed    QueryRequestStatus = "failed"
+	QueryRequestStatusPending   QueryRequestStatus = "pending"
+	QueryRequestStatusQueued    QueryRequestStatus = "queued"
+	QueryRequestStatusRejected  QueryRequestStatus = "rejected"
+	QueryRequestStatusRunning   QueryRequestStatus = "running"
 )
 
 // Valid indicates whether the value is a known member of the QueryRequestStatus enum.
 func (e QueryRequestStatus) Valid() bool {
 	switch e {
-	case Approved:
+	case QueryRequestStatusApproved:
 		return true
-	case Cancelled:
+	case QueryRequestStatusCancelled:
 		return true
-	case Completed:
+	case QueryRequestStatusCompleted:
 		return true
-	case Failed:
+	case QueryRequestStatusFailed:
 		return true
-	case Pending:
+	case QueryRequestStatusPending:
 		return true
-	case Queued:
+	case QueryRequestStatusQueued:
 		return true
-	case Rejected:
+	case QueryRequestStatusRejected:
 		return true
-	case Running:
+	case QueryRequestStatusRunning:
 		return true
 	default:
 		return false
@@ -109,6 +562,21 @@ type Connection struct {
 // ConnectionDriver defines model for Connection.Driver.
 type ConnectionDriver string
 
+// CreateMigrationRun defines model for CreateMigrationRun.
+type CreateMigrationRun struct {
+	Kind CreateMigrationRunKind `json:"kind"`
+
+	// Reason A note for the approver; returned as `note`.
+	Reason *string `json:"reason,omitempty"`
+
+	// ThroughSequence Apply only: the number of the last pending migration to cover. Every pending one when omitted.
+	// Refused for a rollback.
+	ThroughSequence *int `json:"through_sequence,omitempty"`
+}
+
+// CreateMigrationRunKind defines model for CreateMigrationRun.Kind.
+type CreateMigrationRunKind string
+
 // Error defines model for Error.
 type Error struct {
 	Message string `json:"message"`
@@ -122,6 +590,177 @@ type GuardRefusal struct {
 	Violations []string `json:"violations"`
 }
 
+// MigrationProject defines model for MigrationProject.
+type MigrationProject struct {
+	CreatedAt   time.Time `json:"created_at"`
+	Description *string   `json:"description"`
+	Id          int       `json:"id"`
+	Name        string    `json:"name"`
+	TeamId      int       `json:"team_id"`
+	WebUrl      string    `json:"web_url"`
+}
+
+// MigrationProjectDetail defines model for MigrationProjectDetail.
+type MigrationProjectDetail struct {
+	CreatedAt   time.Time          `json:"created_at"`
+	Description *string            `json:"description"`
+	Id          int                `json:"id"`
+	Migrations  []ProjectMigration `json:"migrations"`
+	Name        string             `json:"name"`
+	Targets     []MigrationTarget  `json:"targets"`
+	TeamId      int                `json:"team_id"`
+	WebUrl      string             `json:"web_url"`
+}
+
+// MigrationProjectEnvelope defines model for MigrationProjectEnvelope.
+type MigrationProjectEnvelope struct {
+	Data MigrationProjectDetail `json:"data"`
+}
+
+// MigrationRun defines model for MigrationRun.
+type MigrationRun struct {
+	ConnectionId int              `json:"connection_id"`
+	CreatedAt    time.Time        `json:"created_at"`
+	FinishedAt   *time.Time       `json:"finished_at"`
+	FromSequence int              `json:"from_sequence"`
+	Id           int              `json:"id"`
+	Kind         MigrationRunKind `json:"kind"`
+
+	// Migrations The migrations the run covers.
+	Migrations      []ProjectMigrationScripts `json:"migrations"`
+	Note            *string                   `json:"note"`
+	ProjectId       int                       `json:"project_id"`
+	RejectionReason *string                   `json:"rejection_reason"`
+
+	// RequestedBy Id of the requesting user.
+	RequestedBy   int                `json:"requested_by"`
+	RetryOfRunId  *int               `json:"retry_of_run_id"`
+	ReviewChannel *string            `json:"review_channel"`
+	ReviewedAt    *time.Time         `json:"reviewed_at"`
+	ReviewedBy    *int               `json:"reviewed_by"`
+	StartedAt     *time.Time         `json:"started_at"`
+	Status        MigrationRunStatus `json:"status"`
+
+	// Steps One per migration of the run, once it was approved; empty before that.
+	Steps []struct {
+		// ErrorMessage With masking applied. Null for a token without `migrations:read`.
+		ErrorMessage *string                 `json:"error_message"`
+		FinishedAt   *time.Time              `json:"finished_at"`
+		MigrationId  int                     `json:"migration_id"`
+		RolledBackAt *time.Time              `json:"rolled_back_at"`
+		Sequence     int                     `json:"sequence"`
+		StartedAt    *time.Time              `json:"started_at"`
+		Status       MigrationRunStepsStatus `json:"status"`
+	} `json:"steps"`
+	StopMode        *MigrationRunStopMode `json:"stop_mode"`
+	StopRequestedAt *time.Time            `json:"stop_requested_at"`
+	ToSequence      int                   `json:"to_sequence"`
+
+	// WebUrl The run in the web UI.
+	WebUrl string `json:"web_url"`
+}
+
+// MigrationRunKind defines model for MigrationRun.Kind.
+type MigrationRunKind string
+
+// MigrationRunStatus defines model for MigrationRun.Status.
+type MigrationRunStatus string
+
+// MigrationRunStepsStatus defines model for MigrationRun.Steps.Status.
+type MigrationRunStepsStatus string
+
+// MigrationRunStopMode defines model for MigrationRun.StopMode.
+type MigrationRunStopMode string
+
+// MigrationRunEnvelope defines model for MigrationRunEnvelope.
+type MigrationRunEnvelope struct {
+	Data MigrationRun `json:"data"`
+}
+
+// MigrationTarget defines model for MigrationTarget.
+type MigrationTarget struct {
+	// ActiveRunId The open run that holds the target.
+	ActiveRunId    *int                         `json:"active_run_id"`
+	ConnectionId   int                          `json:"connection_id"`
+	ConnectionName string                       `json:"connection_name"`
+	Driver         MigrationTargetDriver        `json:"driver"`
+	LockedAt       *time.Time                   `json:"locked_at"`
+	LockedReason   *MigrationTargetLockedReason `json:"locked_reason"`
+	State          MigrationTargetState         `json:"state"`
+}
+
+// MigrationTargetDriver defines model for MigrationTarget.Driver.
+type MigrationTargetDriver string
+
+// MigrationTargetLockedReason defines model for MigrationTarget.LockedReason.
+type MigrationTargetLockedReason string
+
+// MigrationTargetState defines model for MigrationTarget.State.
+type MigrationTargetState string
+
+// MigrationTargetEnvelope defines model for MigrationTargetEnvelope.
+type MigrationTargetEnvelope struct {
+	Data MigrationTargetStatus `json:"data"`
+}
+
+// MigrationTargetStatus defines model for MigrationTargetStatus.
+type MigrationTargetStatus struct {
+	// ActiveRunId The open run that holds the target.
+	ActiveRunId *int `json:"active_run_id"`
+
+	// Applied The ledger of the target, in sequence order.
+	Applied []struct {
+		AppliedAt   *time.Time                         `json:"applied_at"`
+		MigrationId int                                `json:"migration_id"`
+		RunId       int                                `json:"run_id"`
+		Sequence    int                                `json:"sequence"`
+		Status      MigrationTargetStatusAppliedStatus `json:"status"`
+		Title       string                             `json:"title"`
+	} `json:"applied"`
+	ConnectionId   int                                `json:"connection_id"`
+	ConnectionName string                             `json:"connection_name"`
+	Driver         MigrationTargetStatusDriver        `json:"driver"`
+	LockedAt       *time.Time                         `json:"locked_at"`
+	LockedReason   *MigrationTargetStatusLockedReason `json:"locked_reason"`
+
+	// LockedStep The step that locked the target. A dba resolves it in the web UI.
+	LockedStep *struct {
+		ErrorMessage *string                               `json:"error_message"`
+		MigrationId  int                                   `json:"migration_id"`
+		RunId        int                                   `json:"run_id"`
+		Sequence     int                                   `json:"sequence"`
+		Status       MigrationTargetStatusLockedStepStatus `json:"status"`
+	} `json:"locked_step"`
+
+	// Pending Published migrations not in the ledger, in the order they apply.
+	Pending []struct {
+		MigrationId int                                 `json:"migration_id"`
+		Sequence    int                                 `json:"sequence"`
+		Title       string                              `json:"title"`
+		TxMode      *MigrationTargetStatusPendingTxMode `json:"tx_mode"`
+	} `json:"pending"`
+	ProjectId int                        `json:"project_id"`
+	State     MigrationTargetStatusState `json:"state"`
+}
+
+// MigrationTargetStatusAppliedStatus defines model for MigrationTargetStatus.Applied.Status.
+type MigrationTargetStatusAppliedStatus string
+
+// MigrationTargetStatusDriver defines model for MigrationTargetStatus.Driver.
+type MigrationTargetStatusDriver string
+
+// MigrationTargetStatusLockedReason defines model for MigrationTargetStatus.LockedReason.
+type MigrationTargetStatusLockedReason string
+
+// MigrationTargetStatusLockedStepStatus defines model for MigrationTargetStatus.LockedStep.Status.
+type MigrationTargetStatusLockedStepStatus string
+
+// MigrationTargetStatusPendingTxMode defines model for MigrationTargetStatus.Pending.TxMode.
+type MigrationTargetStatusPendingTxMode string
+
+// MigrationTargetStatusState defines model for MigrationTargetStatus.State.
+type MigrationTargetStatusState string
+
 // OverrideRequired defines model for OverrideRequired.
 type OverrideRequired struct {
 	Message string `json:"message"`
@@ -130,6 +769,67 @@ type OverrideRequired struct {
 	OverrideUrl string `json:"override_url"`
 }
 
+// ProjectMigration defines model for ProjectMigration.
+type ProjectMigration struct {
+	HasDown     bool       `json:"has_down"`
+	Id          int        `json:"id"`
+	PublishedAt *time.Time `json:"published_at"`
+
+	// Sequence Null while the migration is a draft.
+	Sequence       *int                   `json:"sequence"`
+	Status         ProjectMigrationStatus `json:"status"`
+	TimeoutSeconds *int                   `json:"timeout_seconds"`
+	Title          string                 `json:"title"`
+
+	// TxMode How the `up` script runs. In the migrations of a rollback run it is how the `down` script runs.
+	// Null when it is not decided (a draft).
+	TxMode      *ProjectMigrationTxMode `json:"tx_mode"`
+	WithdrawnAt *time.Time              `json:"withdrawn_at"`
+}
+
+// ProjectMigrationStatus defines model for ProjectMigration.Status.
+type ProjectMigrationStatus string
+
+// ProjectMigrationTxMode How the `up` script runs. In the migrations of a rollback run it is how the `down` script runs.
+// Null when it is not decided (a draft).
+type ProjectMigrationTxMode string
+
+// ProjectMigrationScripts defines model for ProjectMigrationScripts.
+type ProjectMigrationScripts struct {
+	// DownSql Null without a down script, or for a viewer who may not see literal values.
+	DownSql         *string    `json:"down_sql"`
+	DownSqlRedacted *string    `json:"down_sql_redacted"`
+	HasDown         bool       `json:"has_down"`
+	Id              int        `json:"id"`
+	PublishedAt     *time.Time `json:"published_at"`
+
+	// Sequence Null while the migration is a draft.
+	Sequence       *int                          `json:"sequence"`
+	Status         ProjectMigrationScriptsStatus `json:"status"`
+	TimeoutSeconds *int                          `json:"timeout_seconds"`
+	Title          string                        `json:"title"`
+
+	// TxMode How the `up` script runs. In the migrations of a rollback run it is how the `down` script runs.
+	// Null when it is not decided (a draft).
+	TxMode *ProjectMigrationScriptsTxMode `json:"tx_mode"`
+
+	// UpSql The script as written. Null for a viewer who may not see literal values, and for a token
+	// without `migrations:read`.
+	UpSql *string `json:"up_sql"`
+
+	// UpSqlRedacted The script with literals replaced by `?`, for viewers who may not see the raw text. Null for a token
+	// without `migrations:read`.
+	UpSqlRedacted *string    `json:"up_sql_redacted"`
+	WithdrawnAt   *time.Time `json:"withdrawn_at"`
+}
+
+// ProjectMigrationScriptsStatus defines model for ProjectMigrationScripts.Status.
+type ProjectMigrationScriptsStatus string
+
+// ProjectMigrationScriptsTxMode How the `up` script runs. In the migrations of a rollback run it is how the `down` script runs.
+// Null when it is not decided (a draft).
+type ProjectMigrationScriptsTxMode string
+
 // QueryRequest defines model for QueryRequest.
 type QueryRequest struct {
 	AffectedRows *int      `json:"affected_rows"`
@@ -137,7 +837,8 @@ type QueryRequest struct {
 	CreatedAt    time.Time `json:"created_at"`
 	DurationMs   *int      `json:"duration_ms"`
 
-	// ErrorMessage Why the run failed, with masking applied.
+	// ErrorMessage Why the run failed, with masking applied. On a `cancelled` write whose stop
+	// signal did not reach the database: that the write may have been applied.
 	ErrorMessage    *string    `json:"error_message"`
 	ExecutedAt      *time.Time `json:"executed_at"`
 	Id              int        `json:"id"`
@@ -221,8 +922,17 @@ type ValidationError struct {
 	Message string              `json:"message"`
 }
 
+// ConnectionId defines model for ConnectionId.
+type ConnectionId = int
+
+// ProjectId defines model for ProjectId.
+type ProjectId = int
+
 // RequestId defines model for RequestId.
 type RequestId = int
+
+// RunId defines model for RunId.
+type RunId = int
 
 // AlreadyDecided defines model for AlreadyDecided.
 type AlreadyDecided = Error
@@ -239,6 +949,11 @@ type TooManyRequests = Error
 // Unauthenticated defines model for Unauthenticated.
 type Unauthenticated = Error
 
+// ApproveMigrationRun403JSONResponseBody defines parameters for ApproveMigrationRun.
+type ApproveMigrationRun403JSONResponseBody struct {
+	union json.RawMessage
+}
+
 // SubmitRequest422JSONResponseBody defines parameters for SubmitRequest.
 type SubmitRequest422JSONResponseBody struct {
 	union json.RawMessage
@@ -249,11 +964,79 @@ type ApproveRequest403JSONResponseBody struct {
 	union json.RawMessage
 }
 
+// CreateMigrationRunJSONRequestBody defines body for CreateMigrationRun for application/json ContentType.
+type CreateMigrationRunJSONRequestBody = CreateMigrationRun
+
+// RejectMigrationRunJSONRequestBody defines body for RejectMigrationRun for application/json ContentType.
+type RejectMigrationRunJSONRequestBody = RejectRequest
+
 // SubmitRequestJSONRequestBody defines body for SubmitRequest for application/json ContentType.
 type SubmitRequestJSONRequestBody = SubmitRequest
 
 // RejectRequestJSONRequestBody defines body for RejectRequest for application/json ContentType.
 type RejectRequestJSONRequestBody = RejectRequest
+
+// AsError returns the union data inside the ApproveMigrationRun403JSONResponseBody as a Error
+func (t ApproveMigrationRun403JSONResponseBody) AsError() (Error, error) {
+	var body Error
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromError overwrites any union data inside the ApproveMigrationRun403JSONResponseBody as the provided Error
+func (t *ApproveMigrationRun403JSONResponseBody) FromError(v Error) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeError performs a merge with any union data inside the ApproveMigrationRun403JSONResponseBody, using the provided Error
+func (t *ApproveMigrationRun403JSONResponseBody) MergeError(v Error) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOverrideRequired returns the union data inside the ApproveMigrationRun403JSONResponseBody as a OverrideRequired
+func (t ApproveMigrationRun403JSONResponseBody) AsOverrideRequired() (OverrideRequired, error) {
+	var body OverrideRequired
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOverrideRequired overwrites any union data inside the ApproveMigrationRun403JSONResponseBody as the provided OverrideRequired
+func (t *ApproveMigrationRun403JSONResponseBody) FromOverrideRequired(v OverrideRequired) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOverrideRequired performs a merge with any union data inside the ApproveMigrationRun403JSONResponseBody, using the provided OverrideRequired
+func (t *ApproveMigrationRun403JSONResponseBody) MergeOverrideRequired(v OverrideRequired) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ApproveMigrationRun403JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ApproveMigrationRun403JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
 
 // AsValidationError returns the union data inside the SubmitRequest422JSONResponseBody as a ValidationError
 func (t SubmitRequest422JSONResponseBody) AsValidationError() (ValidationError, error) {
@@ -462,6 +1245,108 @@ type ClientInterface interface {
 	// Corresponds with GET /api/v1/connections (the `ListConnections` operationId).
 	ListConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListMigrationProjects List the migration projects you can see
+	//
+	// Every project for an admin; otherwise the projects of the teams you belong
+	// to, ordered by name.
+	//
+	// Corresponds with GET /api/v1/migration-projects (the `ListMigrationProjects` operationId).
+	ListMigrationProjects(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMigrationProject Read a project with its targets and migrations
+	//
+	// Members of the project's team and admins. The migrations come in the order
+	// they apply, drafts last, without their scripts; a run returns the scripts it
+	// covers.
+	//
+	// Corresponds with GET /api/v1/migration-projects/{projectId} (the `GetMigrationProject` operationId).
+	GetMigrationProject(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMigrationTarget Read the state and ledger of a target
+	//
+	// What is applied to the target, what is pending there and whether it is
+	// locked. It is read from QueryProxy's own records; the target database is not
+	// contacted.
+	//
+	// Corresponds with GET /api/v1/migration-projects/{projectId}/targets/{connectionId} (the `GetMigrationTarget` operationId).
+	GetMigrationTarget(ctx context.Context, projectId ProjectId, connectionId ConnectionId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateMigrationRunWithBody Request an apply or a rollback run
+	//
+	// Opens a run in status `pending`; nothing runs until it is approved. Poll
+	// `GET /api/v1/migration-runs/{id}` to follow it. A DBA of the project's team,
+	// or a developer with a write grant on the connection, may request one. An
+	// apply covers the pending migrations from the first one up to
+	// `through_sequence`; a rollback takes back the migration applied last. A
+	// target holds one open run at a time, and a locked target takes none.
+	// The fields are read from the body only. A body field this operation does
+	// not take, or one of its fields sent in the query string, is refused with
+	// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+	// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/migration-projects/{projectId}/targets/{connectionId}/runs (the `CreateMigrationRun` operationId).
+	CreateMigrationRunWithBody(ctx context.Context, projectId ProjectId, connectionId ConnectionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateMigrationRun Request an apply or a rollback run
+	//
+	// Opens a run in status `pending`; nothing runs until it is approved. Poll
+	// `GET /api/v1/migration-runs/{id}` to follow it. A DBA of the project's team,
+	// or a developer with a write grant on the connection, may request one. An
+	// apply covers the pending migrations from the first one up to
+	// `through_sequence`; a rollback takes back the migration applied last. A
+	// target holds one open run at a time, and a locked target takes none.
+	// The fields are read from the body only. A body field this operation does
+	// not take, or one of its fields sent in the query string, is refused with
+	// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+	// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/migration-projects/{projectId}/targets/{connectionId}/runs (the `CreateMigrationRun` operationId).
+	CreateMigrationRun(ctx context.Context, projectId ProjectId, connectionId ConnectionId, body CreateMigrationRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMigrationRun Read a run
+	//
+	// Members of the project's team and admins. The scripts are shown as written
+	// to DBAs, developers and admins; an auditor gets the redacted form with the
+	// literal values replaced.
+	//
+	// Corresponds with GET /api/v1/migration-runs/{runId} (the `GetMigrationRun` operationId).
+	GetMigrationRun(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApproveMigrationRun Approve a pending migration run
+	//
+	// Approves the run and queues its first migration. You cannot approve your own
+	// run, and an approval that would be an override (see the description of this
+	// API) is refused with `403` and `override_url`, the web form where the
+	// reason is given. Reading what you approve needs `migrations:read`:
+	// without it the scripts and error messages in the answer are `null`.
+	//
+	// Corresponds with POST /api/v1/migration-runs/{runId}/approve (the `ApproveMigrationRun` operationId).
+	ApproveMigrationRun(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RejectMigrationRunWithBody Reject a pending migration run
+	//
+	// Rejects the run and frees its target. A reason is required; the requester
+	// sees it. The scripts in the answer are `null` without `migrations:read`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/v1/migration-runs/{runId}/reject (the `RejectMigrationRun` operationId).
+	RejectMigrationRunWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RejectMigrationRun Reject a pending migration run
+	//
+	// Rejects the run and frees its target. A reason is required; the requester
+	// sees it. The scripts in the answer are `null` without `migrations:read`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/v1/migration-runs/{runId}/reject (the `RejectMigrationRun` operationId).
+	RejectMigrationRun(ctx context.Context, runId RunId, body RejectMigrationRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SubmitRequestWithBody Submit a query request
 	//
 	// Files a request for approval. The answer is the request in status
@@ -555,6 +1440,198 @@ type ClientInterface interface {
 // Corresponds with GET /api/v1/connections (the `ListConnections` operationId).
 func (c *Client) ListConnections(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListConnectionsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListMigrationProjects List the migration projects you can see
+//
+// Every project for an admin; otherwise the projects of the teams you belong
+// to, ordered by name.
+//
+// Corresponds with GET /api/v1/migration-projects (the `ListMigrationProjects` operationId).
+func (c *Client) ListMigrationProjects(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMigrationProjectsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMigrationProject Read a project with its targets and migrations
+//
+// Members of the project's team and admins. The migrations come in the order
+// they apply, drafts last, without their scripts; a run returns the scripts it
+// covers.
+//
+// Corresponds with GET /api/v1/migration-projects/{projectId} (the `GetMigrationProject` operationId).
+func (c *Client) GetMigrationProject(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMigrationProjectRequest(c.Server, projectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMigrationTarget Read the state and ledger of a target
+//
+// What is applied to the target, what is pending there and whether it is
+// locked. It is read from QueryProxy's own records; the target database is not
+// contacted.
+//
+// Corresponds with GET /api/v1/migration-projects/{projectId}/targets/{connectionId} (the `GetMigrationTarget` operationId).
+func (c *Client) GetMigrationTarget(ctx context.Context, projectId ProjectId, connectionId ConnectionId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMigrationTargetRequest(c.Server, projectId, connectionId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateMigrationRunWithBody Request an apply or a rollback run
+//
+// Opens a run in status `pending`; nothing runs until it is approved. Poll
+// `GET /api/v1/migration-runs/{id}` to follow it. A DBA of the project's team,
+// or a developer with a write grant on the connection, may request one. An
+// apply covers the pending migrations from the first one up to
+// `through_sequence`; a rollback takes back the migration applied last. A
+// target holds one open run at a time, and a locked target takes none.
+// The fields are read from the body only. A body field this operation does
+// not take, or one of its fields sent in the query string, is refused with
+// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/migration-projects/{projectId}/targets/{connectionId}/runs (the `CreateMigrationRun` operationId).
+func (c *Client) CreateMigrationRunWithBody(ctx context.Context, projectId ProjectId, connectionId ConnectionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateMigrationRunRequestWithBody(c.Server, projectId, connectionId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateMigrationRun Request an apply or a rollback run
+//
+// Opens a run in status `pending`; nothing runs until it is approved. Poll
+// `GET /api/v1/migration-runs/{id}` to follow it. A DBA of the project's team,
+// or a developer with a write grant on the connection, may request one. An
+// apply covers the pending migrations from the first one up to
+// `through_sequence`; a rollback takes back the migration applied last. A
+// target holds one open run at a time, and a locked target takes none.
+// The fields are read from the body only. A body field this operation does
+// not take, or one of its fields sent in the query string, is refused with
+// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/migration-projects/{projectId}/targets/{connectionId}/runs (the `CreateMigrationRun` operationId).
+func (c *Client) CreateMigrationRun(ctx context.Context, projectId ProjectId, connectionId ConnectionId, body CreateMigrationRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateMigrationRunRequest(c.Server, projectId, connectionId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMigrationRun Read a run
+//
+// Members of the project's team and admins. The scripts are shown as written
+// to DBAs, developers and admins; an auditor gets the redacted form with the
+// literal values replaced.
+//
+// Corresponds with GET /api/v1/migration-runs/{runId} (the `GetMigrationRun` operationId).
+func (c *Client) GetMigrationRun(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMigrationRunRequest(c.Server, runId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApproveMigrationRun Approve a pending migration run
+//
+// Approves the run and queues its first migration. You cannot approve your own
+// run, and an approval that would be an override (see the description of this
+// API) is refused with `403` and `override_url`, the web form where the
+// reason is given. Reading what you approve needs `migrations:read`:
+// without it the scripts and error messages in the answer are `null`.
+//
+// Corresponds with POST /api/v1/migration-runs/{runId}/approve (the `ApproveMigrationRun` operationId).
+func (c *Client) ApproveMigrationRun(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApproveMigrationRunRequest(c.Server, runId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RejectMigrationRunWithBody Reject a pending migration run
+//
+// Rejects the run and frees its target. A reason is required; the requester
+// sees it. The scripts in the answer are `null` without `migrations:read`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/v1/migration-runs/{runId}/reject (the `RejectMigrationRun` operationId).
+func (c *Client) RejectMigrationRunWithBody(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRejectMigrationRunRequestWithBody(c.Server, runId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RejectMigrationRun Reject a pending migration run
+//
+// Rejects the run and frees its target. A reason is required; the requester
+// sees it. The scripts in the answer are `null` without `migrations:read`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/v1/migration-runs/{runId}/reject (the `RejectMigrationRun` operationId).
+func (c *Client) RejectMigrationRun(ctx context.Context, runId RunId, body RejectMigrationRunJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRejectMigrationRunRequest(c.Server, runId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -751,6 +1828,277 @@ func NewListConnectionsRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewListMigrationProjectsRequest constructs an http.Request for the ListMigrationProjects method
+func NewListMigrationProjectsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/migration-projects")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMigrationProjectRequest constructs an http.Request for the GetMigrationProject method
+func NewGetMigrationProjectRequest(server string, projectId ProjectId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/migration-projects/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMigrationTargetRequest constructs an http.Request for the GetMigrationTarget method
+func NewGetMigrationTargetRequest(server string, projectId ProjectId, connectionId ConnectionId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connectionId", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/migration-projects/%s/targets/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateMigrationRunRequest calls the generic CreateMigrationRun builder with application/json body
+func NewCreateMigrationRunRequest(server string, projectId ProjectId, connectionId ConnectionId, body CreateMigrationRunJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateMigrationRunRequestWithBody(server, projectId, connectionId, "application/json", bodyReader)
+}
+
+// NewCreateMigrationRunRequestWithBody constructs an http.Request for the CreateMigrationRun method, with any body, and a specified content type
+func NewCreateMigrationRunRequestWithBody(server string, projectId ProjectId, connectionId ConnectionId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "projectId", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "connectionId", connectionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/migration-projects/%s/targets/%s/runs", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetMigrationRunRequest constructs an http.Request for the GetMigrationRun method
+func NewGetMigrationRunRequest(server string, runId RunId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/migration-runs/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewApproveMigrationRunRequest constructs an http.Request for the ApproveMigrationRun method
+func NewApproveMigrationRunRequest(server string, runId RunId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/migration-runs/%s/approve", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRejectMigrationRunRequest calls the generic RejectMigrationRun builder with application/json body
+func NewRejectMigrationRunRequest(server string, runId RunId, body RejectMigrationRunJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRejectMigrationRunRequestWithBody(server, runId, "application/json", bodyReader)
+}
+
+// NewRejectMigrationRunRequestWithBody constructs an http.Request for the RejectMigrationRun method, with any body, and a specified content type
+func NewRejectMigrationRunRequestWithBody(server string, runId RunId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "runId", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/v1/migration-runs/%s/reject", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -1033,6 +2381,118 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/v1/connections (the `ListConnections` operationId).
 	ListConnectionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListConnectionsResponse, error)
 
+	// ListMigrationProjectsWithResponse List the migration projects you can see
+	//
+	// Every project for an admin; otherwise the projects of the teams you belong
+	// to, ordered by name.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/migration-projects (the `ListMigrationProjects` operationId).
+	ListMigrationProjectsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMigrationProjectsResponse, error)
+
+	// GetMigrationProjectWithResponse Read a project with its targets and migrations
+	//
+	// Members of the project's team and admins. The migrations come in the order
+	// they apply, drafts last, without their scripts; a run returns the scripts it
+	// covers.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/migration-projects/{projectId} (the `GetMigrationProject` operationId).
+	GetMigrationProjectWithResponse(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*GetMigrationProjectResponse, error)
+
+	// GetMigrationTargetWithResponse Read the state and ledger of a target
+	//
+	// What is applied to the target, what is pending there and whether it is
+	// locked. It is read from QueryProxy's own records; the target database is not
+	// contacted.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/migration-projects/{projectId}/targets/{connectionId} (the `GetMigrationTarget` operationId).
+	GetMigrationTargetWithResponse(ctx context.Context, projectId ProjectId, connectionId ConnectionId, reqEditors ...RequestEditorFn) (*GetMigrationTargetResponse, error)
+
+	// CreateMigrationRunWithBodyWithResponse Request an apply or a rollback run
+	//
+	// Opens a run in status `pending`; nothing runs until it is approved. Poll
+	// `GET /api/v1/migration-runs/{id}` to follow it. A DBA of the project's team,
+	// or a developer with a write grant on the connection, may request one. An
+	// apply covers the pending migrations from the first one up to
+	// `through_sequence`; a rollback takes back the migration applied last. A
+	// target holds one open run at a time, and a locked target takes none.
+	// The fields are read from the body only. A body field this operation does
+	// not take, or one of its fields sent in the query string, is refused with
+	// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+	// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/migration-projects/{projectId}/targets/{connectionId}/runs (the `CreateMigrationRun` operationId).
+	CreateMigrationRunWithBodyWithResponse(ctx context.Context, projectId ProjectId, connectionId ConnectionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMigrationRunResponse, error)
+
+	// CreateMigrationRunWithResponse Request an apply or a rollback run
+	//
+	// Opens a run in status `pending`; nothing runs until it is approved. Poll
+	// `GET /api/v1/migration-runs/{id}` to follow it. A DBA of the project's team,
+	// or a developer with a write grant on the connection, may request one. An
+	// apply covers the pending migrations from the first one up to
+	// `through_sequence`; a rollback takes back the migration applied last. A
+	// target holds one open run at a time, and a locked target takes none.
+	// The fields are read from the body only. A body field this operation does
+	// not take, or one of its fields sent in the query string, is refused with
+	// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+	// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/migration-projects/{projectId}/targets/{connectionId}/runs (the `CreateMigrationRun` operationId).
+	CreateMigrationRunWithResponse(ctx context.Context, projectId ProjectId, connectionId ConnectionId, body CreateMigrationRunJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMigrationRunResponse, error)
+
+	// GetMigrationRunWithResponse Read a run
+	//
+	// Members of the project's team and admins. The scripts are shown as written
+	// to DBAs, developers and admins; an auditor gets the redacted form with the
+	// literal values replaced.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/v1/migration-runs/{runId} (the `GetMigrationRun` operationId).
+	GetMigrationRunWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*GetMigrationRunResponse, error)
+
+	// ApproveMigrationRunWithResponse Approve a pending migration run
+	//
+	// Approves the run and queues its first migration. You cannot approve your own
+	// run, and an approval that would be an override (see the description of this
+	// API) is refused with `403` and `override_url`, the web form where the
+	// reason is given. Reading what you approve needs `migrations:read`:
+	// without it the scripts and error messages in the answer are `null`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/migration-runs/{runId}/approve (the `ApproveMigrationRun` operationId).
+	ApproveMigrationRunWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*ApproveMigrationRunResponse, error)
+
+	// RejectMigrationRunWithBodyWithResponse Reject a pending migration run
+	//
+	// Rejects the run and frees its target. A reason is required; the requester
+	// sees it. The scripts in the answer are `null` without `migrations:read`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/migration-runs/{runId}/reject (the `RejectMigrationRun` operationId).
+	RejectMigrationRunWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RejectMigrationRunResponse, error)
+
+	// RejectMigrationRunWithResponse Reject a pending migration run
+	//
+	// Rejects the run and frees its target. A reason is required; the requester
+	// sees it. The scripts in the answer are `null` without `migrations:read`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/v1/migration-runs/{runId}/reject (the `RejectMigrationRun` operationId).
+	RejectMigrationRunWithResponse(ctx context.Context, runId RunId, body RejectMigrationRunJSONRequestBody, reqEditors ...RequestEditorFn) (*RejectMigrationRunResponse, error)
+
 	// SubmitRequestWithBodyWithResponse Submit a query request
 	//
 	// Files a request for approval. The answer is the request in status
@@ -1200,6 +2660,634 @@ func (r ListConnectionsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListConnectionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ListMigrationProjectsResponse200Headers the declared response headers of an HTTP 200 response for ListMigrationProjects
+type ListMigrationProjectsResponse200Headers struct {
+	XRateLimitLimit     *int
+	XRateLimitRemaining *int
+}
+
+// ListMigrationProjectsResponse429Headers the declared response headers of an HTTP 429 response for ListMigrationProjects
+type ListMigrationProjectsResponse429Headers struct {
+	RetryAfter *int
+}
+
+type ListMigrationProjectsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *struct {
+		Data []MigrationProject `json:"data"`
+	}
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthenticated
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ListMigrationProjectsResponse200Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *ListMigrationProjectsResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListMigrationProjectsResponse) GetJSON200() *struct {
+	Data []MigrationProject `json:"data"`
+} {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListMigrationProjectsResponse) GetJSON401() *Unauthenticated {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListMigrationProjectsResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ListMigrationProjectsResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ListMigrationProjectsResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r ListMigrationProjectsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMigrationProjectsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMigrationProjectsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMigrationProjectsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetMigrationProjectResponse200Headers the declared response headers of an HTTP 200 response for GetMigrationProject
+type GetMigrationProjectResponse200Headers struct {
+	XRateLimitLimit     *int
+	XRateLimitRemaining *int
+}
+
+// GetMigrationProjectResponse429Headers the declared response headers of an HTTP 429 response for GetMigrationProject
+type GetMigrationProjectResponse429Headers struct {
+	RetryAfter *int
+}
+
+type GetMigrationProjectResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationProjectEnvelope
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthenticated
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetMigrationProjectResponse200Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetMigrationProjectResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMigrationProjectResponse) GetJSON200() *MigrationProjectEnvelope {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMigrationProjectResponse) GetJSON401() *Unauthenticated {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMigrationProjectResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMigrationProjectResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMigrationProjectResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMigrationProjectResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMigrationProjectResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMigrationProjectResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMigrationProjectResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetMigrationTargetResponse200Headers the declared response headers of an HTTP 200 response for GetMigrationTarget
+type GetMigrationTargetResponse200Headers struct {
+	XRateLimitLimit     *int
+	XRateLimitRemaining *int
+}
+
+// GetMigrationTargetResponse429Headers the declared response headers of an HTTP 429 response for GetMigrationTarget
+type GetMigrationTargetResponse429Headers struct {
+	RetryAfter *int
+}
+
+type GetMigrationTargetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationTargetEnvelope
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthenticated
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetMigrationTargetResponse200Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetMigrationTargetResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMigrationTargetResponse) GetJSON200() *MigrationTargetEnvelope {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMigrationTargetResponse) GetJSON401() *Unauthenticated {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMigrationTargetResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMigrationTargetResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMigrationTargetResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMigrationTargetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMigrationTargetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMigrationTargetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMigrationTargetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// CreateMigrationRunResponse201Headers the declared response headers of an HTTP 201 response for CreateMigrationRun
+type CreateMigrationRunResponse201Headers struct {
+	Location            *string
+	XRateLimitLimit     *int
+	XRateLimitRemaining *int
+}
+
+// CreateMigrationRunResponse429Headers the declared response headers of an HTTP 429 response for CreateMigrationRun
+type CreateMigrationRunResponse429Headers struct {
+	RetryAfter *int
+}
+
+type CreateMigrationRunResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *MigrationRunEnvelope
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthenticated
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ValidationError
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// Headers201 the parsed response headers for an HTTP 201 response
+	Headers201 *CreateMigrationRunResponse201Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *CreateMigrationRunResponse429Headers
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateMigrationRunResponse) GetJSON201() *MigrationRunEnvelope {
+	return r.JSON201
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r CreateMigrationRunResponse) GetJSON401() *Unauthenticated {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r CreateMigrationRunResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r CreateMigrationRunResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateMigrationRunResponse) GetJSON422() *ValidationError {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r CreateMigrationRunResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateMigrationRunResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateMigrationRunResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateMigrationRunResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateMigrationRunResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetMigrationRunResponse200Headers the declared response headers of an HTTP 200 response for GetMigrationRun
+type GetMigrationRunResponse200Headers struct {
+	XRateLimitLimit     *int
+	XRateLimitRemaining *int
+}
+
+// GetMigrationRunResponse429Headers the declared response headers of an HTTP 429 response for GetMigrationRun
+type GetMigrationRunResponse429Headers struct {
+	RetryAfter *int
+}
+
+type GetMigrationRunResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationRunEnvelope
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthenticated
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetMigrationRunResponse200Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *GetMigrationRunResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMigrationRunResponse) GetJSON200() *MigrationRunEnvelope {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMigrationRunResponse) GetJSON401() *Unauthenticated {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMigrationRunResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMigrationRunResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMigrationRunResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMigrationRunResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMigrationRunResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMigrationRunResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMigrationRunResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ApproveMigrationRunResponse200Headers the declared response headers of an HTTP 200 response for ApproveMigrationRun
+type ApproveMigrationRunResponse200Headers struct {
+	XRateLimitLimit     *int
+	XRateLimitRemaining *int
+}
+
+// ApproveMigrationRunResponse429Headers the declared response headers of an HTTP 429 response for ApproveMigrationRun
+type ApproveMigrationRunResponse429Headers struct {
+	RetryAfter *int
+}
+
+type ApproveMigrationRunResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationRunEnvelope
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthenticated
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ApproveMigrationRun403JSONResponseBody
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *AlreadyDecided
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ValidationError
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ApproveMigrationRunResponse200Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *ApproveMigrationRunResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApproveMigrationRunResponse) GetJSON200() *MigrationRunEnvelope {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ApproveMigrationRunResponse) GetJSON401() *Unauthenticated {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ApproveMigrationRunResponse) GetJSON403() *ApproveMigrationRun403JSONResponseBody {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r ApproveMigrationRunResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r ApproveMigrationRunResponse) GetJSON409() *AlreadyDecided {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ApproveMigrationRunResponse) GetJSON422() *ValidationError {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ApproveMigrationRunResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r ApproveMigrationRunResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApproveMigrationRunResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApproveMigrationRunResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApproveMigrationRunResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// RejectMigrationRunResponse200Headers the declared response headers of an HTTP 200 response for RejectMigrationRun
+type RejectMigrationRunResponse200Headers struct {
+	XRateLimitLimit     *int
+	XRateLimitRemaining *int
+}
+
+// RejectMigrationRunResponse429Headers the declared response headers of an HTTP 429 response for RejectMigrationRun
+type RejectMigrationRunResponse429Headers struct {
+	RetryAfter *int
+}
+
+type RejectMigrationRunResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MigrationRunEnvelope
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Unauthenticated
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Forbidden
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *NotFound
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *AlreadyDecided
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ValidationError
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *TooManyRequests
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *RejectMigrationRunResponse200Headers
+	// Headers429 the parsed response headers for an HTTP 429 response
+	Headers429 *RejectMigrationRunResponse429Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RejectMigrationRunResponse) GetJSON200() *MigrationRunEnvelope {
+	return r.JSON200
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RejectMigrationRunResponse) GetJSON401() *Unauthenticated {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r RejectMigrationRunResponse) GetJSON403() *Forbidden {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RejectMigrationRunResponse) GetJSON404() *NotFound {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r RejectMigrationRunResponse) GetJSON409() *AlreadyDecided {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RejectMigrationRunResponse) GetJSON422() *ValidationError {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r RejectMigrationRunResponse) GetJSON429() *TooManyRequests {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r RejectMigrationRunResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RejectMigrationRunResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RejectMigrationRunResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RejectMigrationRunResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -1765,6 +3853,172 @@ func (c *ClientWithResponses) ListConnectionsWithResponse(ctx context.Context, r
 	return ParseListConnectionsResponse(rsp)
 }
 
+// ListMigrationProjectsWithResponse List the migration projects you can see
+//
+// Every project for an admin; otherwise the projects of the teams you belong
+// to, ordered by name.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/migration-projects (the `ListMigrationProjects` operationId).
+func (c *ClientWithResponses) ListMigrationProjectsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMigrationProjectsResponse, error) {
+	rsp, err := c.ListMigrationProjects(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMigrationProjectsResponse(rsp)
+}
+
+// GetMigrationProjectWithResponse Read a project with its targets and migrations
+//
+// Members of the project's team and admins. The migrations come in the order
+// they apply, drafts last, without their scripts; a run returns the scripts it
+// covers.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/migration-projects/{projectId} (the `GetMigrationProject` operationId).
+func (c *ClientWithResponses) GetMigrationProjectWithResponse(ctx context.Context, projectId ProjectId, reqEditors ...RequestEditorFn) (*GetMigrationProjectResponse, error) {
+	rsp, err := c.GetMigrationProject(ctx, projectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMigrationProjectResponse(rsp)
+}
+
+// GetMigrationTargetWithResponse Read the state and ledger of a target
+//
+// What is applied to the target, what is pending there and whether it is
+// locked. It is read from QueryProxy's own records; the target database is not
+// contacted.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/migration-projects/{projectId}/targets/{connectionId} (the `GetMigrationTarget` operationId).
+func (c *ClientWithResponses) GetMigrationTargetWithResponse(ctx context.Context, projectId ProjectId, connectionId ConnectionId, reqEditors ...RequestEditorFn) (*GetMigrationTargetResponse, error) {
+	rsp, err := c.GetMigrationTarget(ctx, projectId, connectionId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMigrationTargetResponse(rsp)
+}
+
+// CreateMigrationRunWithBodyWithResponse Request an apply or a rollback run
+//
+// Opens a run in status `pending`; nothing runs until it is approved. Poll
+// `GET /api/v1/migration-runs/{id}` to follow it. A DBA of the project's team,
+// or a developer with a write grant on the connection, may request one. An
+// apply covers the pending migrations from the first one up to
+// `through_sequence`; a rollback takes back the migration applied last. A
+// target holds one open run at a time, and a locked target takes none.
+// The fields are read from the body only. A body field this operation does
+// not take, or one of its fields sent in the query string, is refused with
+// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/migration-projects/{projectId}/targets/{connectionId}/runs (the `CreateMigrationRun` operationId).
+func (c *ClientWithResponses) CreateMigrationRunWithBodyWithResponse(ctx context.Context, projectId ProjectId, connectionId ConnectionId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMigrationRunResponse, error) {
+	rsp, err := c.CreateMigrationRunWithBody(ctx, projectId, connectionId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateMigrationRunResponse(rsp)
+}
+
+// CreateMigrationRunWithResponse Request an apply or a rollback run
+//
+// Opens a run in status `pending`; nothing runs until it is approved. Poll
+// `GET /api/v1/migration-runs/{id}` to follow it. A DBA of the project's team,
+// or a developer with a write grant on the connection, may request one. An
+// apply covers the pending migrations from the first one up to
+// `through_sequence`; a rollback takes back the migration applied last. A
+// target holds one open run at a time, and a locked target takes none.
+// The fields are read from the body only. A body field this operation does
+// not take, or one of its fields sent in the query string, is refused with
+// `422`, so that a misspelled or misplaced `through_sequence` cannot widen
+// the range to every pending migration. The scripts in the answer are `null` without `migrations:read`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/migration-projects/{projectId}/targets/{connectionId}/runs (the `CreateMigrationRun` operationId).
+func (c *ClientWithResponses) CreateMigrationRunWithResponse(ctx context.Context, projectId ProjectId, connectionId ConnectionId, body CreateMigrationRunJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMigrationRunResponse, error) {
+	rsp, err := c.CreateMigrationRun(ctx, projectId, connectionId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateMigrationRunResponse(rsp)
+}
+
+// GetMigrationRunWithResponse Read a run
+//
+// Members of the project's team and admins. The scripts are shown as written
+// to DBAs, developers and admins; an auditor gets the redacted form with the
+// literal values replaced.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/v1/migration-runs/{runId} (the `GetMigrationRun` operationId).
+func (c *ClientWithResponses) GetMigrationRunWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*GetMigrationRunResponse, error) {
+	rsp, err := c.GetMigrationRun(ctx, runId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMigrationRunResponse(rsp)
+}
+
+// ApproveMigrationRunWithResponse Approve a pending migration run
+//
+// Approves the run and queues its first migration. You cannot approve your own
+// run, and an approval that would be an override (see the description of this
+// API) is refused with `403` and `override_url`, the web form where the
+// reason is given. Reading what you approve needs `migrations:read`:
+// without it the scripts and error messages in the answer are `null`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/migration-runs/{runId}/approve (the `ApproveMigrationRun` operationId).
+func (c *ClientWithResponses) ApproveMigrationRunWithResponse(ctx context.Context, runId RunId, reqEditors ...RequestEditorFn) (*ApproveMigrationRunResponse, error) {
+	rsp, err := c.ApproveMigrationRun(ctx, runId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApproveMigrationRunResponse(rsp)
+}
+
+// RejectMigrationRunWithBodyWithResponse Reject a pending migration run
+//
+// Rejects the run and frees its target. A reason is required; the requester
+// sees it. The scripts in the answer are `null` without `migrations:read`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/migration-runs/{runId}/reject (the `RejectMigrationRun` operationId).
+func (c *ClientWithResponses) RejectMigrationRunWithBodyWithResponse(ctx context.Context, runId RunId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RejectMigrationRunResponse, error) {
+	rsp, err := c.RejectMigrationRunWithBody(ctx, runId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRejectMigrationRunResponse(rsp)
+}
+
+// RejectMigrationRunWithResponse Reject a pending migration run
+//
+// Rejects the run and frees its target. A reason is required; the requester
+// sees it. The scripts in the answer are `null` without `migrations:read`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/v1/migration-runs/{runId}/reject (the `RejectMigrationRun` operationId).
+func (c *ClientWithResponses) RejectMigrationRunWithResponse(ctx context.Context, runId RunId, body RejectMigrationRunJSONRequestBody, reqEditors ...RequestEditorFn) (*RejectMigrationRunResponse, error) {
+	rsp, err := c.RejectMigrationRun(ctx, runId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRejectMigrationRunResponse(rsp)
+}
+
 // SubmitRequestWithBodyWithResponse Submit a query request
 //
 // Files a request for approval. The answer is the request in status
@@ -1970,6 +4224,638 @@ func ParseListConnectionsResponse(rsp *http.Response) (*ListConnectionsResponse,
 		response.Headers200 = &headers
 	case rsp.StatusCode == 429:
 		var headers ListConnectionsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseListMigrationProjectsResponse parses an HTTP response from a ListMigrationProjectsWithResponse call
+func ParseListMigrationProjectsResponse(rsp *http.Response) (*ListMigrationProjectsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMigrationProjectsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest struct {
+			Data []MigrationProject `json:"data"`
+		}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthenticated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ListMigrationProjectsResponse200Headers
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 429:
+		var headers ListMigrationProjectsResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetMigrationProjectResponse parses an HTTP response from a GetMigrationProjectWithResponse call
+func ParseGetMigrationProjectResponse(rsp *http.Response) (*GetMigrationProjectResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMigrationProjectResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationProjectEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthenticated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetMigrationProjectResponse200Headers
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 429:
+		var headers GetMigrationProjectResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetMigrationTargetResponse parses an HTTP response from a GetMigrationTargetWithResponse call
+func ParseGetMigrationTargetResponse(rsp *http.Response) (*GetMigrationTargetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMigrationTargetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationTargetEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthenticated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetMigrationTargetResponse200Headers
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 429:
+		var headers GetMigrationTargetResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseCreateMigrationRunResponse parses an HTTP response from a CreateMigrationRunWithResponse call
+func ParseCreateMigrationRunResponse(rsp *http.Response) (*CreateMigrationRunResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateMigrationRunResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest MigrationRunEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthenticated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 201:
+		var headers CreateMigrationRunResponse201Headers
+		if values := rsp.Header.Values("Location"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Location", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uri"}); err != nil {
+				return nil, err
+			}
+			headers.Location = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		response.Headers201 = &headers
+	case rsp.StatusCode == 429:
+		var headers CreateMigrationRunResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetMigrationRunResponse parses an HTTP response from a GetMigrationRunWithResponse call
+func ParseGetMigrationRunResponse(rsp *http.Response) (*GetMigrationRunResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMigrationRunResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationRunEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthenticated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetMigrationRunResponse200Headers
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 429:
+		var headers GetMigrationRunResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseApproveMigrationRunResponse parses an HTTP response from a ApproveMigrationRunWithResponse call
+func ParseApproveMigrationRunResponse(rsp *http.Response) (*ApproveMigrationRunResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApproveMigrationRunResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationRunEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthenticated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ApproveMigrationRun403JSONResponseBody
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest AlreadyDecided
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ApproveMigrationRunResponse200Headers
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 429:
+		var headers ApproveMigrationRunResponse429Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers429 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseRejectMigrationRunResponse parses an HTTP response from a RejectMigrationRunWithResponse call
+func ParseRejectMigrationRunResponse(rsp *http.Response) (*RejectMigrationRunResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RejectMigrationRunResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MigrationRunEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Unauthenticated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Forbidden
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFound
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest AlreadyDecided
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest TooManyRequests
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers RejectMigrationRunResponse200Headers
+		if values := rsp.Header.Values("X-RateLimit-Limit"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Limit", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitLimit = &value
+		}
+		if values := rsp.Header.Values("X-RateLimit-Remaining"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-RateLimit-Remaining", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XRateLimitRemaining = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 429:
+		var headers RejectMigrationRunResponse429Headers
 		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
 			var value int
 			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {

@@ -68,12 +68,14 @@ type usageError struct{ msg string }
 
 func (e usageError) Error() string { return e.msg }
 
-const usageText = `qp - submit, follow and fetch QueryProxy requests from the terminal
+const usageText = `qp - submit QueryProxy requests and migration runs from the terminal and follow them
 
 Usage:
   qp submit --conn <id|name> --file <sql-file|-> --reason <text> [--wait] [--timeout 30m]
   qp status <request-id> [--json]
   qp results <request-id> [--format csv|json] [--output <file>]
+  qp migrate status --project <id|name> --conn <id|name> [--json]
+  qp migrate apply --project <id|name> --conn <id|name> [--to N] [--reason <text>] [--wait] [--timeout 30m]
   qp version
 
 Authentication (all commands):
@@ -84,9 +86,9 @@ Authentication (all commands):
 Exit codes:
   0  completed successfully
   1  usage, configuration, network or API error
-  2  the request was rejected
-  3  the request failed to run, or was cancelled
-  4  --timeout elapsed before the request finished
+  2  the request or migration run was rejected
+  3  it failed to run, was stopped or cancelled, or the migration target is locked
+  4  --timeout elapsed before it finished
   130 interrupted
 
 Run "qp <command> -h" for the flags of a command.
@@ -143,6 +145,8 @@ func (a *App) run(ctx context.Context, args []string) error {
 		return a.status(ctx, rest)
 	case "results":
 		return a.results(ctx, rest)
+	case "migrate":
+		return a.migrate(ctx, rest)
 	case "version", "--version", "-version":
 		return a.version(rest)
 	case "help", "-h", "--help", "-help":

@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"strings"
+	"unicode"
 )
 
 const (
@@ -134,4 +135,17 @@ func wordsOrDash(s *string) string {
 	}
 
 	return *s
+}
+
+// oneLine keeps server text in one table cell: tabs and line breaks would
+// break the alignment, and other control characters could rewrite the
+// terminal.
+func oneLine(s string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) {
+			return ' '
+		}
+
+		return r
+	}, s)
 }
